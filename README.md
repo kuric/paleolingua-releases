@@ -1,6 +1,6 @@
 # PaleoLingua — Releases
 
-Offline-first reference app for studying ancient and endangered languages (**Ancient Egyptian**, **Demotica**, **Aynu itak**, **Ch'olti'**, **Latgallian**).
+Offline-first reference app for studying ancient and endangered languages (**Ancient Egyptian**, **Demotica**, **Aynu itak**, **Ch'olti'**).
 
 ## Download
 
