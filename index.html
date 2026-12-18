@@ -6,7 +6,7 @@
     <title>PaleoLingua — Downloads &amp; Screenshots</title>
     <meta
       name="description"
-      content="Download PaleoLingua for Windows, Linux, and Android, and explore screenshots of its offline dictionaries, glyphs, and glossed texts."
+      content="Download PaleoLingua for Windows, Linux, and Android, and explore screenshots of its offline dictionaries, glyphs, and glossed texts for Ancient Egyptian, Demotica, Ch'olti', Aynu itak, and Latgalian."
     />
     <link
       rel="icon"
@@ -199,6 +199,226 @@
         gap: 52px;
         margin: 0 auto;
         padding: 68px 24px 40px;
+      }
+
+      /* ---------- Screenshot carousel (top of page) ---------- */
+      .carousel {
+        position: relative;
+        max-width: 1120px;
+        margin: 28px auto 0;
+        padding: 0 24px;
+      }
+
+      .carousel-stage {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: var(--surface);
+        box-shadow: var(--shadow-md);
+      }
+
+      .carousel-stage::before {
+        position: absolute;
+        inset: -30%;
+        z-index: 0;
+        background: radial-gradient(60% 60% at 50% 40%, var(--glow-accent), transparent 70%);
+        content: '';
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .carousel-track {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+
+      .carousel-slide {
+        flex: 0 0 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .carousel-slide img {
+        display: block;
+        width: 100%;
+        height: 420px;
+        object-fit: contain;
+        object-position: center top;
+        border-radius: 18px;
+        background: var(--surface-2);
+      }
+
+      .carousel-slide-mobile img {
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .carousel-caption {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        z-index: 3;
+        display: flex;
+        max-width: calc(100% - 2rem);
+        align-items: center;
+        gap: 8px 14px;
+        padding: 8px 16px;
+        border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        box-shadow: var(--shadow-sm);
+        color: var(--muted);
+        font-family: var(--font-ui);
+        font-size: 0.84rem;
+        transform: translateX(-50%);
+        backdrop-filter: blur(10px);
+        white-space: nowrap;
+      }
+
+      .carousel-caption strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .carousel-caption .tags {
+        display: inline-flex;
+      }
+
+      .carousel-nav {
+        position: absolute;
+        top: 50%;
+        z-index: 4;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease,
+          transform 0.15s ease;
+        backdrop-filter: blur(8px);
+      }
+
+      .carousel-nav:hover {
+        border-color: var(--accent);
+        background: var(--surface);
+      }
+
+      .carousel-nav:active {
+        transform: translateY(-50%) scale(0.96);
+      }
+
+      .carousel-nav svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .carousel-prev {
+        left: 36px;
+      }
+
+      .carousel-next {
+        right: 36px;
+      }
+
+      .carousel-dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .carousel-dot {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: var(--line);
+        cursor: pointer;
+        transition:
+          width 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .carousel-dot:hover {
+        background: var(--muted);
+      }
+
+      .carousel-dot.is-active {
+        width: 26px;
+        background: var(--accent);
+      }
+
+      .carousel-nav:focus-visible,
+      .carousel-dot:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .carousel-slide img {
+          height: 320px;
+        }
+
+        .carousel-prev {
+          left: 34px;
+        }
+
+        .carousel-next {
+          right: 34px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .carousel {
+          margin-top: 16px;
+          padding: 0 16px;
+        }
+
+        .carousel-stage {
+          border-radius: 20px;
+        }
+
+        .carousel-slide {
+          padding: 8px;
+        }
+
+        .carousel-slide img {
+          height: 230px;
+          border-radius: 14px;
+        }
+
+        .carousel-nav {
+          width: 36px;
+          height: 36px;
+        }
+
+        .carousel-prev {
+          left: 20px;
+        }
+
+        .carousel-next {
+          right: 20px;
+        }
+
+        .carousel-caption {
+          bottom: 10px;
+          padding: 6px 12px;
+          font-size: 0.76rem;
+        }
       }
 
       .eyebrow,
@@ -945,13 +1165,117 @@
     </header>
 
     <main id="main">
+      <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="App screenshots">
+        <div class="carousel-stage">
+          <div class="carousel-track" id="carousel-track">
+            <figure class="carousel-slide" data-title="Ancient Egypt — dictionary" data-tags="Desktop,English">
+              <img
+                src="assets/egyptian_desktop.png"
+                alt="Ancient Egyptian dictionary in PaleoLingua"
+                width="1905"
+                height="1070"
+                fetchpriority="high"
+              />
+            </figure>
+            <figure class="carousel-slide" data-title="PaleoLingua — main window" data-tags="Desktop,English">
+              <img
+                src="assets/desktop_main.png"
+                alt="PaleoLingua desktop window with the language list"
+                width="1256"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="carousel-slide" data-title="Aynu itak — folklore" data-tags="Desktop,Ukrainian">
+              <img
+                src="assets/aynu_desktop_folklore_ua.png"
+                alt="Aynu itak folklore reader in PaleoLingua in Ukrainian"
+                width="1907"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="carousel-slide" data-title="Demotica — text reader" data-tags="Desktop,Ukrainian">
+              <img
+                src="assets/demotica_text_ua.png"
+                alt="Demotica text reader in PaleoLingua in Ukrainian"
+                width="1907"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="carousel-slide" data-title="Ch'olti' — dictionary" data-tags="Desktop,English">
+              <img
+                src="assets/cholti_desktop.png"
+                alt="Ch'olti' dictionary in PaleoLingua"
+                width="1905"
+                height="1070"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="carousel-slide carousel-slide-mobile" data-title="Ancient Egyptian — texts (Android)" data-tags="Mobile,Ukrainian">
+              <img
+                src="assets/egyptian_mobile_txt_ua.png"
+                alt="Ancient Egyptian texts on Android in Ukrainian"
+                width="419"
+                height="840"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="carousel-slide" data-title="Aynu itak — dictionary" data-tags="Desktop,English">
+              <img
+                src="assets/aynu_desktop.png"
+                alt="Aynu itak dictionary in PaleoLingua"
+                width="1905"
+                height="1070"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="carousel-slide" data-title="Latgalian — dictionary &amp; texts" data-tags="Desktop,English">
+              <img
+                src="assets/latgallian_desktop.png"
+                alt="Latgalian dictionary and parallel texts in PaleoLingua"
+                width="1905"
+                height="1070"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <button class="carousel-nav carousel-prev" type="button" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button class="carousel-nav carousel-next" type="button" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+
+          <div class="carousel-caption" aria-live="polite">
+            <strong id="carousel-title"></strong>
+            <span class="tags" id="carousel-tags"></span>
+          </div>
+        </div>
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Choose a screenshot"></div>
+      </section>
+
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <span class="eyebrow">Offline reference app</span>
           <h1 id="hero-title">PaleoLingua</h1>
           <p class="lede">
             Explore ancient and endangered languages offline — dictionaries, glyph inventories, and
-            glossed texts, built for careful study and long flights.
+            glossed texts for Ancient Egyptian, Demotica, Ch'olti', Aynu itak, and Latgalian, built
+            for careful study and long flights.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#download">
@@ -977,18 +1301,19 @@
           </div>
           <ul class="hero-points">
             <li>Offline-first</li>
-            <li>Dictionaries &amp; texts</li>
+            <li>Five languages &amp; texts</li>
             <li>Windows, Linux &amp; Android</li>
           </ul>
         </div>
         <div class="hero-media">
           <div class="hero-frame">
             <img
-              src="assets/desktop_main.png"
-              alt="PaleoLingua desktop window with the language list and a glossed text"
+              src="assets/desktop_main_ua.png"
+              alt="PaleoLingua desktop window in Ukrainian with the language list"
               width="1256"
               height="1080"
-              fetchpriority="high"
+              loading="lazy"
+              decoding="async"
             />
             <div class="hero-caption">
               <span><strong>Desktop reader</strong> · all reference data bundled locally</span>
@@ -1370,25 +1695,6 @@
           </figure>
 
           <figure class="shot" data-platform="desktop" data-lang="en">
-            <button class="shot-open" type="button" data-full="assets/cholti_desktop_texts.png">
-              <img
-                src="assets/cholti_desktop_texts.png"
-                alt="Ch'olti' texts in PaleoLingua"
-                width="1905"
-                height="1070"
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
-            <figcaption>
-              <span class="shot-title">Ch'olti' — texts</span>
-              <span class="tags"
-                ><span class="tag">Desktop</span><span class="tag">English</span></span
-              >
-            </figcaption>
-          </figure>
-
-          <figure class="shot" data-platform="desktop" data-lang="en">
             <button class="shot-open" type="button" data-full="assets/aynu_desktop.png">
               <img
                 src="assets/aynu_desktop.png"
@@ -1426,11 +1732,11 @@
             </figcaption>
           </figure>
 
-          <figure class="shot" data-platform="desktop" data-lang="en">
-            <button class="shot-open" type="button" data-full="assets/aynu_desktopfolklore.png">
+          <figure class="shot" data-platform="desktop" data-lang="uk">
+            <button class="shot-open" type="button" data-full="assets/aynu_desktop_folklore_ua.png">
               <img
-                src="assets/aynu_desktopfolklore.png"
-                alt="Aynu itak folklore in PaleoLingua"
+                src="assets/aynu_desktop_folklore_ua.png"
+                alt="Aynu itak folklore in PaleoLingua in Ukrainian"
                 width="1907"
                 height="1080"
                 loading="lazy"
@@ -1440,16 +1746,16 @@
             <figcaption>
               <span class="shot-title">Aynu itak — folklore</span>
               <span class="tags"
-                ><span class="tag">Desktop</span><span class="tag">English</span></span
+                ><span class="tag">Desktop</span><span class="tag tag-gold">Ukrainian</span></span
               >
             </figcaption>
           </figure>
 
-          <figure class="shot" data-platform="desktop" data-lang="en">
-            <button class="shot-open" type="button" data-full="assets/aynu_desktop_lessons.png">
+          <figure class="shot" data-platform="desktop" data-lang="uk">
+            <button class="shot-open" type="button" data-full="assets/aynu_desktop_lessons_ua.png">
               <img
-                src="assets/aynu_desktop_lessons.png"
-                alt="Aynu itak lessons in PaleoLingua"
+                src="assets/aynu_desktop_lessons_ua.png"
+                alt="Aynu itak lessons in PaleoLingua in Ukrainian"
                 width="1907"
                 height="1080"
                 loading="lazy"
@@ -1459,7 +1765,64 @@
             <figcaption>
               <span class="shot-title">Aynu itak — lessons</span>
               <span class="tags"
+                ><span class="tag">Desktop</span><span class="tag tag-gold">Ukrainian</span></span
+              >
+            </figcaption>
+          </figure>
+
+          <figure class="shot" data-platform="desktop" data-lang="en">
+            <button class="shot-open" type="button" data-full="assets/latgallian_desktop.png">
+              <img
+                src="assets/latgallian_desktop.png"
+                alt="Latgalian dictionary and parallel texts in PaleoLingua"
+                width="1905"
+                height="1070"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption>
+              <span class="shot-title">Latgalian — dictionary &amp; texts</span>
+              <span class="tags"
                 ><span class="tag">Desktop</span><span class="tag">English</span></span
+              >
+            </figcaption>
+          </figure>
+
+          <figure class="shot" data-platform="desktop" data-lang="en">
+            <button class="shot-open" type="button" data-full="assets/latgallian_texts.png">
+              <img
+                src="assets/latgallian_texts.png"
+                alt="Latgalian parallel text reader in PaleoLingua"
+                width="1905"
+                height="1070"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption>
+              <span class="shot-title">Latgalian — parallel texts</span>
+              <span class="tags"
+                ><span class="tag">Desktop</span><span class="tag">English</span></span
+              >
+            </figcaption>
+          </figure>
+
+          <figure class="shot" data-platform="desktop" data-lang="uk">
+            <button class="shot-open" type="button" data-full="assets/cholti_desktop_texts_ua.png">
+              <img
+                src="assets/cholti_desktop_texts_ua.png"
+                alt="Ch'olti' texts in PaleoLingua in Ukrainian"
+                width="1905"
+                height="1070"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption>
+              <span class="shot-title">Ch'olti' — texts</span>
+              <span class="tags"
+                ><span class="tag">Desktop</span><span class="tag tag-gold">Ukrainian</span></span
               >
             </figcaption>
           </figure>
@@ -1547,6 +1910,13 @@
             <span class="tags"
               ><span class="tag">Dictionary</span><span class="tag">Folklore</span
               ><span class="tag">Lessons</span></span
+            >
+          </article>
+          <article class="language-card">
+            <h3>Latgalian</h3>
+            <p>Dictionary entries from Latgalian Tezaurs and parallel English–Latgalian texts.</p>
+            <span class="tags"
+              ><span class="tag">Dictionary</span><span class="tag">Parallel texts</span></span
             >
           </article>
         </div>
@@ -1765,6 +2135,144 @@
         });
 
         document.getElementById('year').textContent = String(new Date().getFullYear());
+      })();
+
+      /* ---------- Screenshot carousel ---------- */
+      (function () {
+        const root = document.getElementById('carousel');
+        const track = document.getElementById('carousel-track');
+        if (!root || !track) return;
+
+        const slides = [...track.querySelectorAll('.carousel-slide')];
+        const prevBtn = root.querySelector('.carousel-prev');
+        const nextBtn = root.querySelector('.carousel-next');
+        const dotsWrap = document.getElementById('carousel-dots');
+        const titleEl = document.getElementById('carousel-title');
+        const tagsEl = document.getElementById('carousel-tags');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let index = 0;
+        let timer = null;
+        const INTERVAL = 5000;
+
+        const dots = slides.map((slide, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Screenshot ${i + 1}: ${slide.dataset.title || ''}`);
+          dot.addEventListener('click', () => {
+            goTo(i);
+            restart();
+          });
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        function render() {
+          track.style.transform = `translateX(-${index * 100}%)`;
+          slides.forEach((slide, i) => {
+            slide.setAttribute('aria-hidden', String(i !== index));
+          });
+          dots.forEach((dot, i) => {
+            const active = i === index;
+            dot.classList.toggle('is-active', active);
+            dot.setAttribute('aria-selected', String(active));
+          });
+
+          const slide = slides[index];
+          titleEl.textContent = slide.dataset.title || '';
+          tagsEl.innerHTML = '';
+          (slide.dataset.tags || '')
+            .split(',')
+            .map((t) => t.trim())
+            .filter(Boolean)
+            .forEach((tag) => {
+              const span = document.createElement('span');
+              span.className = `tag${tag === 'Ukrainian' ? ' tag-gold' : ''}`;
+              span.textContent = tag;
+              tagsEl.appendChild(span);
+            });
+        }
+
+        function goTo(next) {
+          index = (next + slides.length) % slides.length;
+          render();
+        }
+
+        function stop() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        function start() {
+          if (reduceMotion || slides.length < 2) return;
+          stop();
+          timer = setInterval(() => goTo(index + 1), INTERVAL);
+        }
+
+        function restart() {
+          stop();
+          start();
+        }
+
+        prevBtn.addEventListener('click', () => {
+          goTo(index - 1);
+          restart();
+        });
+        nextBtn.addEventListener('click', () => {
+          goTo(index + 1);
+          restart();
+        });
+
+        root.addEventListener('mouseenter', stop);
+        root.addEventListener('mouseleave', start);
+        root.addEventListener('focusin', stop);
+        root.addEventListener('focusout', (event) => {
+          if (!root.contains(event.relatedTarget)) start();
+        });
+
+        // Touch swipe
+        let touchStartX = null;
+        root.addEventListener(
+          'touchstart',
+          (event) => {
+            touchStartX = event.touches[0].clientX;
+          },
+          { passive: true },
+        );
+        root.addEventListener(
+          'touchend',
+          (event) => {
+            if (touchStartX === null) return;
+            const dx = event.changedTouches[0].clientX - touchStartX;
+            touchStartX = null;
+            if (Math.abs(dx) < 40) return;
+            goTo(index + (dx < 0 ? 1 : -1));
+            restart();
+          },
+          { passive: true },
+        );
+
+        root.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') {
+            goTo(index - 1);
+            restart();
+          } else if (event.key === 'ArrowRight') {
+            goTo(index + 1);
+            restart();
+          }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop();
+          else start();
+        });
+
+        render();
+        start();
       })();
     </script>
   </body>
