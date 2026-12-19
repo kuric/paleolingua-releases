@@ -365,6 +365,41 @@
         outline-offset: 3px;
       }
 
+      .carousel-intro {
+        max-width: 1120px;
+        margin: 32px auto 28px;
+        padding: 0 24px;
+        color: var(--muted);
+      }
+
+      .carousel-intro .kicker {
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+
+      .carousel-intro h2 {
+        margin: 14px 0 12px;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4vw, 3rem);
+        line-height: 1.06;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .carousel-intro p {
+        margin: 0;
+        max-width: 64ch;
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 640px) {
+        .carousel-intro {
+          margin-top: 20px;
+          padding: 0 16px;
+        }
+      }
+
       @media (max-width: 920px) {
         .carousel-slide img {
           height: 320px;
@@ -1167,10 +1202,30 @@
     </header>
 
     <main id="main">
-      <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="App screenshots">
+      <section class="carousel-intro" aria-labelledby="carousel-intro-title">
+        <span class="kicker">Preview</span>
+        <h2 id="carousel-intro-title">PaleoLingua in pictures</h2>
+        <p>
+          PaleoLingua is an offline-first reference app for ancient and endangered languages —
+          Ancient Egyptian, Demotica, Ch'olti', Aynu itak, and Latgalian. It bundles dictionaries,
+          glyph inventories, text readers, and word lists so you can study them anywhere, without an
+          internet connection.
+        </p>
+      </section>
+
+      <section
+        class="carousel"
+        id="carousel"
+        aria-roledescription="carousel"
+        aria-label="App screenshots"
+      >
         <div class="carousel-stage">
           <div class="carousel-track" id="carousel-track">
-            <figure class="carousel-slide" data-title="Ancient Egypt — dictionary" data-tags="Desktop,English">
+            <figure
+              class="carousel-slide"
+              data-title="Ancient Egypt — dictionary"
+              data-tags="Desktop,English"
+            >
               <img
                 src="assets/egyptian_desktop.png"
                 alt="Ancient Egyptian dictionary in PaleoLingua"
@@ -1179,7 +1234,11 @@
                 fetchpriority="high"
               />
             </figure>
-            <figure class="carousel-slide" data-title="PaleoLingua — main window" data-tags="Desktop,English">
+            <figure
+              class="carousel-slide"
+              data-title="PaleoLingua — main window"
+              data-tags="Desktop,English"
+            >
               <img
                 src="assets/desktop_main.png"
                 alt="PaleoLingua desktop window with the language list"
@@ -1189,7 +1248,11 @@
                 decoding="async"
               />
             </figure>
-            <figure class="carousel-slide" data-title="Aynu itak — folklore" data-tags="Desktop,Ukrainian">
+            <figure
+              class="carousel-slide"
+              data-title="Aynu itak — folklore"
+              data-tags="Desktop,Ukrainian"
+            >
               <img
                 src="assets/aynu_desktop_folklore_ua.png"
                 alt="Aynu itak folklore reader in PaleoLingua in Ukrainian"
@@ -1199,7 +1262,11 @@
                 decoding="async"
               />
             </figure>
-            <figure class="carousel-slide" data-title="Demotica — text reader" data-tags="Desktop,Ukrainian">
+            <figure
+              class="carousel-slide"
+              data-title="Demotica — text reader"
+              data-tags="Desktop,Ukrainian"
+            >
               <img
                 src="assets/demotica_text_ua.png"
                 alt="Demotica text reader in PaleoLingua in Ukrainian"
@@ -1209,7 +1276,11 @@
                 decoding="async"
               />
             </figure>
-            <figure class="carousel-slide" data-title="Ch'olti' — dictionary" data-tags="Desktop,English">
+            <figure
+              class="carousel-slide"
+              data-title="Ch'olti' — dictionary"
+              data-tags="Desktop,English"
+            >
               <img
                 src="assets/cholti_desktop.png"
                 alt="Ch'olti' dictionary in PaleoLingua"
@@ -1219,7 +1290,11 @@
                 decoding="async"
               />
             </figure>
-            <figure class="carousel-slide carousel-slide-mobile" data-title="Ancient Egyptian — texts (Android)" data-tags="Mobile,Ukrainian">
+            <figure
+              class="carousel-slide carousel-slide-mobile"
+              data-title="Ancient Egyptian — texts (Android)"
+              data-tags="Mobile,Ukrainian"
+            >
               <img
                 src="assets/egyptian_mobile_txt_ua.png"
                 alt="Ancient Egyptian texts on Android in Ukrainian"
@@ -1229,7 +1304,11 @@
                 decoding="async"
               />
             </figure>
-            <figure class="carousel-slide" data-title="Aynu itak — dictionary" data-tags="Desktop,English">
+            <figure
+              class="carousel-slide"
+              data-title="Aynu itak — dictionary"
+              data-tags="Desktop,English"
+            >
               <img
                 src="assets/aynu_desktop.png"
                 alt="Aynu itak dictionary in PaleoLingua"
@@ -1239,7 +1318,11 @@
                 decoding="async"
               />
             </figure>
-            <figure class="carousel-slide" data-title="Latgalian — dictionary &amp; texts" data-tags="Desktop,English">
+            <figure
+              class="carousel-slide"
+              data-title="Latgalian — dictionary &amp; texts"
+              data-tags="Desktop,English"
+            >
               <img
                 src="assets/latgallian_desktop.png"
                 alt="Latgalian dictionary and parallel texts in PaleoLingua"
@@ -1252,12 +1335,24 @@
           </div>
 
           <button class="carousel-nav carousel-prev" type="button" aria-label="Previous screenshot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
               <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </button>
           <button class="carousel-nav carousel-next" type="button" aria-label="Next screenshot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
               <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </button>
@@ -1267,7 +1362,12 @@
             <span class="tags" id="carousel-tags"></span>
           </div>
         </div>
-        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Choose a screenshot"></div>
+        <div
+          class="carousel-dots"
+          id="carousel-dots"
+          role="tablist"
+          aria-label="Choose a screenshot"
+        ></div>
       </section>
 
       <section class="hero" aria-labelledby="hero-title">
